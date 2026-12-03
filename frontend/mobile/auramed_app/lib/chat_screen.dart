@@ -33,8 +33,7 @@ class _ChatScreenState extends State<ChatScreen> {
     'Explain my symptoms',
   ];
 
-  void _sendMessage([String? suggestedMessage]) {
-   
+  
 Future<void> _sendMessage([String? suggestedMessage]) async {
   final message = suggestedMessage ?? _controller.text.trim();
 
@@ -48,16 +47,6 @@ Future<void> _sendMessage([String? suggestedMessage]) async {
     });
 
     _controller.clear();
-  });
-
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    if (_scrollController.hasClients) {
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      );
-    }
   });
 
   try {
@@ -78,17 +67,17 @@ Future<void> _sendMessage([String? suggestedMessage]) async {
 
       setState(() {
         _messages.add({
-          'text': data['reply'],
+          'text': data['reply'] ?? 'No response received.',
           'isUser': false,
           'time': 'Now',
         });
       });
     } else {
-  debugPrint('Status code: ${response.statusCode}');
-  debugPrint('Response body: ${response.body}');
+      debugPrint('Status code: ${response.statusCode}');
+      debugPrint('Response body: ${response.body}');
 
-  throw Exception('Server error: ${response.statusCode}');
-}
+      throw Exception('Server error: ${response.statusCode}');
+    }
   } catch (e) {
     if (!mounted) return;
 
@@ -113,18 +102,6 @@ Future<void> _sendMessage([String? suggestedMessage]) async {
     }
   });
 }
-
-
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
 
   @override
   void dispose() {
